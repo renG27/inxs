@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_picking_form_inherit_inventory_extension" model="ir.ui.view">
+        <field name="name">stock.picking.form.inherit.inventory.extension</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <field name="picking_type_id" position="after">
+                <field name="picking_type_code" invisible="1"/>
+            </field>
+
+            <xpath expr="//field[@name='move_ids_without_package']/tree/field[@name='product_uom']" position="after">
+                <field name="source_invoice_status" attrs="{'column_invisible': [('parent.picking_type_code', '=', 'internal')]}"/>
+                
+                <field name="nilai_barang" widget="monetary" options="{'currency_field': 'currency_id'}" attrs="{'column_invisible': [('parent.picking_type_code', '=', 'internal')]}"/>
+                
+                <field name="currency_id" attrs="{'column_invisible': [('parent.picking_type_code', '=', 'internal')]}" column_invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
